@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+*.log
+.env
+application-local.yml
+test-embed.json

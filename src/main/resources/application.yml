@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/doc_rag
+    username: postgres
+    password: postgres
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  ai:
+    vectorstore:
+      pgvector:
+        dimensions: 768
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen2.5:1.5b
+      embedding:
+        model: shaw/dmeta-embedding-zh
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.zyc.ragdemo.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
